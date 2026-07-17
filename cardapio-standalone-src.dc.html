@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#181009">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+<rect width="1200" height="800" fill="#181009"/>
+<ellipse cx="900" cy="120" rx="500" ry="300" fill="#c1440e" opacity="0.25"/>
+<text x="600" y="380" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="140" fill="#f2ead9" letter-spacing="4">SEIS OBRAS.</text>
+<text x="600" y="530" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="140" fill="none" stroke="#c1440e" stroke-width="5" letter-spacing="4">UMA BRASA.</text>
+</svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#181009;font-family:Archivo,system-ui,sans-serif;color:#f2ead9}
+a{color:#e07a2f;text-decoration:none}a:hover{color:#f2ead9}
+::selection{background:#c1440e;color:#f2ead9}
+@keyframes glowPulse{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+</helmet>
+<div id="topo" data-screen-label="Cardapio" style="background:#181009;overflow-x:hidden">
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 48px;background:linear-gradient(180deg,rgba(18,11,6,.9),rgba(18,11,6,0));backdrop-filter:blur(2px)">
+<a href="#topo" style="font:400 22px Anton,sans-serif;color:#f2ead9;letter-spacing:.04em">DENINHO<span style="color:#c1440e">.</span></a>
+<div style="display:flex;gap:30px;align-items:center;font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.15em">
+<a href="#topo" style="color:rgba(242,234,217,.6)" style-hover="color:#e07a2f">← VOLTAR</a>
+<a href="{{ waLink }}" style="color:#1d1410;background:#e07a2f;padding:10px 22px;font:400 13px Anton,sans-serif;letter-spacing:.12em" style-hover="background:#f2ead9;color:#1d1410">PEDIR AGORA</a>
+</div>
+</nav>
+
+<header data-screen-label="Cardapio hero" style="position:relative;padding:170px 48px 90px;overflow:hidden">
+<div style="position:absolute;right:-15%;top:-20%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle, rgba(193,68,14,.2), transparent 65%);animation:glowPulse 7s ease-in-out infinite"></div>
+<div style="font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.3em;color:#e07a2f;margin-bottom:22px">CARDÁPIO — TEMPORADA DO FOGO</div>
+<div style="font:400 min(11vw,150px)/0.9 Anton,sans-serif;letter-spacing:.01em">SEIS OBRAS<span style="color:#c1440e">.</span></div>
+<div style="font:400 min(11vw,150px)/0.9 Anton,sans-serif;color:transparent;-webkit-text-stroke:2px #c1440e">UMA BRASA.</div>
+<div style="font:300 17px/1.7 Archivo,sans-serif;color:rgba(242,234,217,.65);max-width:420px;margin-top:28px">Cada peça sai da grelha na sua vez. Passe o mouse para aproximar a câmera.</div>
+</header>
+
+<section data-screen-label="Obras" style="padding:20px 48px 120px;display:flex;flex-direction:column;gap:34px">
+<sc-for list="{{ obras }}" as="b" hint-placeholder-count="6">
+<div onMouseMove="{{ tiltMove }}" onMouseLeave="{{ tiltLeave }}" style="display:flex;gap:0;background:#211308;border:1px solid rgba(224,122,47,.22);transform:perspective(1100px);transition:transform .3s ease;cursor:pointer;flex-wrap:wrap">
+<div style="flex:1 1 380px;min-height:300px;background:repeating-linear-gradient(-45deg,#2b1a10 0 10px,#221409 10px 20px);display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(224,122,47,.18)"><span style="font:400 10px 'IBM Plex Mono',monospace;color:rgba(242,234,217,.5);text-align:center;line-height:1.8">{{ b.midia }}</span></div>
+<div style="flex:2 1 480px;padding:46px 52px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+<span style="font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.3em;color:#e07a2f">{{ b.num }}</span>
+<span style="font:400 min(8vw,58px) Anton,sans-serif;letter-spacing:.02em">{{ b.nome }}</span>
+<span style="font:300 16px/1.7 Archivo,sans-serif;color:rgba(242,234,217,.65);max-width:520px">{{ b.desc }}</span>
+<sc-if value="{{ mostrarPrecos }}" hint-placeholder-val="{{ true }}"><span style="font:400 38px Anton,sans-serif;color:#e07a2f;margin-top:10px">{{ b.preco }}</span></sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section data-screen-label="Acompanhamentos" style="padding:0 48px 130px">
+<div style="font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.3em;color:#e07a2f;margin-bottom:24px">PARA ACOMPANHAR</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px">
+<sc-for list="{{ extras }}" as="x" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid rgba(224,122,47,.25);padding-bottom:18px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font:400 24px Anton,sans-serif;letter-spacing:.02em">{{ x.nome }}</span>
+<span style="font:300 13px/1.5 Archivo,sans-serif;color:rgba(242,234,217,.55)">{{ x.desc }}</span>
+</div>
+<sc-if value="{{ mostrarPrecos }}" hint-placeholder-val="{{ true }}"><span style="font:400 22px Anton,sans-serif;color:#e07a2f">{{ x.preco }}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="background:#e07a2f;padding:16px 0;overflow:hidden">
+<div style="display:inline-flex;white-space:nowrap;animation:marquee 28s linear infinite">
+<span style="font:400 17px Anton,sans-serif;color:#1d1410;letter-spacing:.08em;padding-right:60px">PEDIU, ACENDEU ✺ DELIVERY TER–DOM 18H ÀS 23H30 ✺ WHATSAPP E IFOOD ✺ PEDIU, ACENDEU ✺ DELIVERY TER–DOM 18H ÀS 23H30 ✺ WHATSAPP E IFOOD ✺</span>
+<span style="font:400 17px Anton,sans-serif;color:#1d1410;letter-spacing:.08em;padding-right:60px">PEDIU, ACENDEU ✺ DELIVERY TER–DOM 18H ÀS 23H30 ✺ WHATSAPP E IFOOD ✺ PEDIU, ACENDEU ✺ DELIVERY TER–DOM 18H ÀS 23H30 ✺ WHATSAPP E IFOOD ✺</span>
+</div>
+</div>
+
+<footer style="display:flex;justify-content:space-between;align-items:center;padding:26px 48px;background:#120b06;flex-wrap:wrap;gap:14px">
+<a href="#topo" style="font:400 16px Anton,sans-serif;color:#f2ead9;letter-spacing:.06em">DENINHO<span style="color:#c1440e">.</span></a>
+<span style="font:400 11px 'IBM Plex Mono',monospace;color:rgba(242,234,217,.4);letter-spacing:.12em">FEITO NO FOGO · © 2026 DENINHO LANCHES</span>
+<a href="{{ waLink }}" style="font:400 11px 'IBM Plex Mono',monospace;color:rgba(242,234,217,.6);letter-spacing:.12em" style-hover="color:#e07a2f">PEDIR NO WHATSAPP →</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;(16) 98193-3838&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;mensagem&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Oi, Deninho! Quero fazer um pedido 🍔🔥&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;mostrarPrecos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Cardápio&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    let wa = String(this.props.whatsapp ?? '5516981933838').replace(/\D/g, '');
+    if (wa.length <= 11) wa = '55' + wa;
+    const msg = this.props.mensagem ?? 'Oi, Deninho! Quero fazer um pedido 🍔🔥';
+    return {
+      waLink: 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg),
+      mostrarPrecos: this.props.mostrarPrecos ?? true,
+      obras: [
+        { num: 'Nº 01', nome: 'DENINHO ORIGINAL', desc: 'Blend da casa 160g, queijo prato derretido na chapa de ferro, maionese Deninho, pão de fermentação lenta tostado na manteiga.', preco: 'R$ 36', midia: '[ Higgsfield — close 45° ]\nvapor subindo · profundidade de campo' },
+        { num: 'Nº 02', nome: 'BRASA DUPLA', desc: 'Dois smash de 90g tostados direto no carvão, cheddar inglês, cebola na manteiga de garrafa, maionese defumada.', preco: 'R$ 42', midia: '[ Higgsfield — orbital shot ]\nqueijo derretendo em slow motion' },
+        { num: 'Nº 03', nome: 'DENINHO REAL', desc: 'Blend de costela maturado, queijo da serra, bacon defumado em lenha de macieira, molho da casa.', preco: 'R$ 38', midia: '[ Higgsfield — luz lateral dramática ]\nbacon crocante · partículas de sal' },
+        { num: 'Nº 04', nome: 'FUMAÇA & MEL', desc: 'Blend de costela, bacon defumado, mel de pimenta artesanal, coleslaw de repolho roxo no vinagre de maçã.', preco: 'R$ 44', midia: '[ Higgsfield — macro ]\nmel escorrendo em câmera lenta' },
+        { num: 'Nº 05', nome: 'O VERDE', desc: 'Burger de cogumelos defumados na brasa, crema de castanha de caju, picles da casa. 100% vegetal.', preco: 'R$ 34', midia: '[ Higgsfield — top-down ]\ncogumelos na grelha · fumaça fina' },
+        { num: 'Nº 06', nome: 'DENINHO COLOSSO', desc: 'Triplo blend da casa, queijo duplo, bacon em dobro, barbecue de goiabada feito no tacho.', preco: 'R$ 52', midia: '[ Higgsfield — herói vertical ]\ncâmera sobe revelando as camadas' }
+      ],
+      extras: [
+        { nome: 'BATATA RÚSTICA', desc: 'Com alecrim e páprica defumada.', preco: 'R$ 16' },
+        { nome: 'ONION RINGS', desc: 'Empanadas na massa de fermentação.', preco: 'R$ 18' },
+        { nome: 'MAIONESE DEFUMADA', desc: 'Porção extra, feita na casa.', preco: 'R$ 6' }
+      ],
+      tiltMove: (e) => {
+        const el = e.currentTarget, r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(1100px) rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg) scale(1.015)';
+      },
+      tiltLeave: (e) => { e.currentTarget.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg) scale(1)'; }
+    };
+  }
+}
+</script>
+</body>
+</html>
